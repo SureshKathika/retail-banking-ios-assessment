@@ -7,7 +7,7 @@
 
 import Foundation
 
-enum LoginErrot: Error {
+enum LoginError: Error {
     case emptyFields
     case invalidCredentials
 }
