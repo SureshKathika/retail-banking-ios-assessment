@@ -18,6 +18,8 @@ struct LoginView: View {
             
             TextField("Username", text: $viewModel.username)
                 .textFieldStyle(.roundedBorder)
+                .textInputAutocapitalization(.never)
+                .autocorrectionDisabled()
             
             SecureField("Password", text: $viewModel.password)
                 .textFieldStyle(.roundedBorder)
