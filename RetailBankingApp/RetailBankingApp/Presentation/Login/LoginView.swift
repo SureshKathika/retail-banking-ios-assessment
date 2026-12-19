@@ -11,7 +11,7 @@ struct LoginView: View {
     @State var viewModel: LoginViewModel
     
     var body: some View {
-        VStack(spacing: 30) {
+        VStack(spacing: 20) {
             Text("Retail Banking")
                 .font(.largeTitle)
                 .bold()
@@ -24,15 +24,16 @@ struct LoginView: View {
             
             if let errorMsg = viewModel.errorMsg {
                 Text(errorMsg)
-                    .italic()
-                    .foregroundStyle(.red)
+                    .fontWeight(.light)
+                    .foregroundStyle(.red.opacity(0.8))
             }
             
             Button("Login") {
                 viewModel.login()
             }
-            .buttonBorderShape(.capsule)
+            .buttonStyle(.borderedProminent)
         }
+        .padding()
     }
 }
 
