@@ -17,7 +17,7 @@ struct LoginUseCase {
             throw LoginError.emptyFields
         }
         
-        if trimmedUsername != "testuser" || password != "Password123" {
+        if trimmedUsername != "testuser" && password != "Password123" {
             return
         }
         
