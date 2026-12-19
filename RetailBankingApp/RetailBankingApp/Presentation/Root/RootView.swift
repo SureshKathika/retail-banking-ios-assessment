@@ -1,0 +1,22 @@
+//
+//  RootView.swift
+//  RetailBankingApp
+//
+//  Created by Kathika Suresh on 19/12/26.
+//
+
+import SwiftUI
+
+struct RootView: View {
+    
+    var session: LoginSessionManager
+    let container: AppContainer
+    
+    var body: some View {
+        if session.isUserLoggedIn {
+            Text("Home")
+        } else {
+            LoginView(viewModel: LoginViewModel(loginUseCase: container.loginUseCase, session: session))
+        }
+    }
+}
