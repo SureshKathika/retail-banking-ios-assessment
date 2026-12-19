@@ -17,5 +17,5 @@ struct Account: Identifiable {
     let id: String
     let accountType: AccountType
     let maskedNumber: String
-    let balance: Double
+    let balance: Decimal
 }
