@@ -9,9 +9,13 @@ import SwiftUI
 
 @main
 struct RetailBankingAppApp: App {
+    
+    @State private var session: LoginSessionManager = LoginSessionManager()
+    private let container = AppContainer()
+    
     var body: some Scene {
         WindowGroup {
-            LoginView(viewModel: LoginViewModel(loginUseCase: LoginUseCase(), session: LoginSessionManager()))
+           RootView(session: session, container: container)
         }
     }
 }

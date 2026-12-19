@@ -12,13 +12,13 @@ struct AppContainer {
     let fetchUserUseCase: FetchUserUseCase
     let fetchAccountsUseCase: FetchAccountsUseCase
     
-    init(loginUseCase: LoginUseCase, fetchUserUseCase: FetchUserUseCase, fetchAccountsUseCase: FetchAccountsUseCase) {
+    init() {
         let client = URLSessionAPIClient()
         let userRepository = UserRepositoryImpl(client: client)
         let accountRepository = MockAccountRepository()
         
-        self.loginUseCase = loginUseCase
-        self.fetchUserUseCase = fetchUserUseCase
-        self.fetchAccountsUseCase = fetchAccountsUseCase
+        loginUseCase = LoginUseCase()
+        fetchUserUseCase = FetchUserUseCase(userRepository: userRepository)
+        fetchAccountsUseCase = FetchAccountsUseCase(repository: accountRepository)
     }
 }
