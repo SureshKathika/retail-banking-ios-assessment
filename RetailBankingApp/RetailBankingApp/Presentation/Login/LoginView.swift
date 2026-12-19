@@ -22,6 +22,12 @@ struct LoginView: View {
             SecureField("Password", text: $viewModel.password)
                 .textFieldStyle(.roundedBorder)
             
+            if let errorMsg = viewModel.errorMsg {
+                Text(errorMsg)
+                    .italic()
+                    .foregroundStyle(.red)
+            }
+            
             Button("Login") {
                 viewModel.login()
             }
