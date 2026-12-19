@@ -9,7 +9,7 @@ import Foundation
 import Observation
 
 @Observable
-class LoginSessionManager{
+final class LoginSessionManager{
     var isUserLoggedIn: Bool = false
     
     func logInUser() {
