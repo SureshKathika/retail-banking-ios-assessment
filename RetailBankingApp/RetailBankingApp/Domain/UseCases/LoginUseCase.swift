@@ -11,11 +11,13 @@ struct LoginUseCase {
     
     func login(username: String, password: String) throws {
         
-        if username.isEmpty || password.isEmpty {
+        let trimmedUsername = username.trimmingCharacters(in: .whitespacesAndNewlines)
+        
+        if trimmedUsername.isEmpty || password.isEmpty {
             throw LoginError.emptyFields
         }
         
-        if username != "testuser" || password != "Password123" {
+        if trimmedUsername != "testuser" || password != "Password123" {
             return
         }
         
