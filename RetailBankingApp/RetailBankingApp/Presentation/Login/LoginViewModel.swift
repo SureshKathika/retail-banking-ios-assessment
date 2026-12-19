@@ -30,7 +30,7 @@ final class LoginViewModel {
         } catch LoginError.emptyFields {
             errorMsg = "Please enter username and password"
         } catch LoginError.invalidCredentials {
-            errorMsg = "Please enter username and password"
+            errorMsg = "Invalid username or password"
         } catch {
             errorMsg = "An unknown error occurred"
         }
