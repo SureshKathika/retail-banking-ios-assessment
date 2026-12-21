@@ -35,5 +35,6 @@ final class HomeViewModel {
             errorMsg = "Could not load your details"
             
         }
+        isLoading = false
     }
 }
