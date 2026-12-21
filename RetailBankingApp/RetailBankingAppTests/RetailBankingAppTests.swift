@@ -8,7 +8,7 @@
 import XCTest
 @testable import RetailBankingApp
 
-final class RetailBankingAppTests: XCTestCase {
+final class LoginUseCaseTests: XCTestCase {
 
     private var sut: LoginUseCase!
     
