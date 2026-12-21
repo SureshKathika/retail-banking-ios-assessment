@@ -32,7 +32,7 @@ struct MainTabView: View {
                 .tabItem {
                     Label("Payments", systemImage: "qrcode.viewfinder")
                 }
-            Text("Cards")
+            CardsView()
                 .tabItem {
                     Label("Cards", systemImage: "creditcard.fill")
                 }

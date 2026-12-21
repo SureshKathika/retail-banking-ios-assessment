@@ -12,9 +12,17 @@ struct AccountRowView: View {
     
     var body: some View {
         HStack {
-            Text(account.id)
+           VStack(alignment: .leading, spacing: 5) {
+               Text(account.accountType.rawValue)
+                   .font(.headline)
+               Text(account.maskedNumber)
+                   .font(.subheadline)
+                   .foregroundStyle(.secondary)
+            }
             Spacer()
             Text(account.balance, format: .currency(code: "INR"))
+                .font(.headline)
         }
+        .accessibilityElement(children: .combine)
     }
 }
