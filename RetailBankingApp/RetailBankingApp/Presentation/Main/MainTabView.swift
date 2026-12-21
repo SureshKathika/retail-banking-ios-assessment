@@ -41,6 +41,9 @@ struct MainTabView: View {
                     Label("Profile", systemImage: "person.crop.circle.fill")
                 }
         }
+        .task {
+            await homeViewModel.load()
+        }
     }
 }
 
