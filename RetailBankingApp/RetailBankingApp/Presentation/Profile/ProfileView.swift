@@ -9,12 +9,13 @@ import SwiftUI
 
 struct ProfileView: View {
     let session: LoginSessionManager
+    let userName: String
     
     var body: some View {
        NavigationStack {
             List {
                 Section("Account") {
-                    Text("testuser")
+                    Text(userName)
                 }
                 Section {
                     Button("Logout") {
@@ -28,5 +29,5 @@ struct ProfileView: View {
 }
 
 #Preview {
-    ProfileView(session: LoginSessionManager())
+    ProfileView(session: LoginSessionManager(), userName: "Test User")
 }

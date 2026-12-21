@@ -36,7 +36,7 @@ struct MainTabView: View {
                 .tabItem {
                     Label("Cards", systemImage: "creditcard.fill")
                 }
-            ProfileView(session: session)
+            ProfileView(session: session, userName: homeViewModel.user?.name ?? "Unknown")
                 .tabItem {
                     Label("Profile", systemImage: "person.crop.circle.fill")
                 }
