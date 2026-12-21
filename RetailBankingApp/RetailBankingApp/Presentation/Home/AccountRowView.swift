@@ -14,7 +14,7 @@ struct AccountRowView: View {
         HStack {
             Text(account.id)
             Spacer()
-            Text(account.balance, format: .currency(code: "USD"))
+            Text(account.balance, format: .currency(code: "INR"))
         }
     }
 }
