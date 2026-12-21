@@ -8,8 +8,12 @@
 import Foundation
 @testable import RetailBankingApp
 
-struct FakeUserRepo: UserRepository {
+final class FakeUserRepo: UserRepository {
     var result: Result<User, Error>
+    
+    init(result: Result<User, Error> = .failure(URLError(.unknown))) {
+        self.result = result
+    }
     
     func getUser() async throws -> RetailBankingApp.User {
         try result.get()
