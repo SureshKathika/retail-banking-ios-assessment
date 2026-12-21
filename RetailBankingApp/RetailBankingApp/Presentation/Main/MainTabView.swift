@@ -45,5 +45,5 @@ struct MainTabView: View {
 }
 
 #Preview {
-    MainTabView(container: AppContainer(), session: LoginSessionManager())
+    MainTabView(container: AppContainer(), session: LoginSessionManager(), homeViewModel: HomeViewModel(fetchUserUseCase: AppContainer().fetchUserUseCase, fetchAccountsUseCase: AppContainer().fetchAccountsUseCase))
 }
