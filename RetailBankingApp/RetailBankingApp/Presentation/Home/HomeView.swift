@@ -8,7 +8,7 @@
 import SwiftUI
 
 struct HomeView: View {
-    var viewModel: HomeViewModel
+    @State var viewModel: HomeViewModel
     
     var body: some View {
         NavigationStack {
