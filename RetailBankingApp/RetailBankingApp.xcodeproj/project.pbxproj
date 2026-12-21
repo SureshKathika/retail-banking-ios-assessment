@@ -6,6 +6,10 @@
 	objectVersion = 77;
 	objects = {
 
+/* Begin PBXBuildFile section */
+		9EC4B11530D97562004E38BE /* README.md in Resources */ = {isa = PBXBuildFile; fileRef = 9EC4B11430D97562004E38BE /* README.md */; };
+/* End PBXBuildFile section */
+
 /* Begin PBXContainerItemProxy section */
 		9EC8814630D6ABD90075474D /* PBXContainerItemProxy */ = {
 			isa = PBXContainerItemProxy;
@@ -24,6 +28,7 @@
 /* End PBXContainerItemProxy section */
 
 /* Begin PBXFileReference section */
+		9EC4B11430D97562004E38BE /* README.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = README.md; sourceTree = "<group>"; };
 		9EC8813830D6ABD90075474D /* RetailBankingApp.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = RetailBankingApp.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		9EC8814530D6ABD90075474D /* RetailBankingAppTests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RetailBankingAppTests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
 		9EC8814F30D6ABD90075474D /* RetailBankingAppUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = RetailBankingAppUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
@@ -88,6 +93,7 @@
 		9EC8812F30D6ABD90075474D = {
 			isa = PBXGroup;
 			children = (
+				9EC4B11430D97562004E38BE /* README.md */,
 				9EC8813A30D6ABD90075474D /* RetailBankingApp */,
 				9EC8814830D6ABD90075474D /* RetailBankingAppTests */,
 				9EC8815230D6ABD90075474D /* RetailBankingAppUITests */,
@@ -225,6 +231,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				9EC4B11530D97562004E38BE /* README.md in Resources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

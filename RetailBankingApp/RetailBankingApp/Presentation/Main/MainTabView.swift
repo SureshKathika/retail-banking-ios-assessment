@@ -28,7 +28,7 @@ struct MainTabView: View {
             .tabItem {
                 Label("Home", systemImage: "house.fill")
             }
-            Text("Payments")
+            PaymentsView()
                 .tabItem {
                     Label("Payments", systemImage: "qrcode.viewfinder")
                 }
