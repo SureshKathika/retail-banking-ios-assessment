@@ -10,6 +10,7 @@ import SwiftUI
 struct ProfileView: View {
     let session: LoginSessionManager
     let userName: String
+    @State private var showLogOutAlert: Bool = false
     
     var body: some View {
        NavigationStack {
@@ -19,11 +20,19 @@ struct ProfileView: View {
                 }
                 Section {
                     Button("Logout") {
-                        session.logOutUser()
+                        showLogOutAlert.toggle()
                     }
                 }
            }
             .navigationTitle("Profile")
+            .alert("Really wanted to logout?",
+                   isPresented: $showLogOutAlert){
+                Button("Cancel", role: .cancel) {}
+                Button("Logout", role: .destructive) {
+                    session.logOutUser()
+                }
+            }
+          
         }
     }
 }
