@@ -14,7 +14,7 @@ struct RootView: View {
     
     var body: some View {
         if session.isUserLoggedIn {
-            Text("Home")
+            HomeView(viewModel: HomeViewModel(fetchUserUseCase: container.fetchUserUseCase, fetchAccountsUseCase: container.fetchAccountsUseCase))
         } else {
             LoginView(viewModel: LoginViewModel(loginUseCase: container.loginUseCase, session: session))
         }
