@@ -9,6 +9,7 @@ import SwiftUI
 
 struct MainTabView: View {
     let container: AppContainer
+    let session: LoginSessionManager
     
     var body: some View {
         TabView {
@@ -28,10 +29,14 @@ struct MainTabView: View {
                 .tabItem {
                     Label("Cards", systemImage: "creditcard.fill")
                 }
+            ProfileView(session: session)
+                .tabItem {
+                    Label("Profile", systemImage: "person.crop.circle.fill")
+                }
         }
     }
 }
 
 #Preview {
-    MainTabView(container: AppContainer())
+    MainTabView(container: AppContainer(), session: LoginSessionManager())
 }
