@@ -26,6 +26,8 @@ final class LoginViewModel {
     func login() {
         do {
             try loginUseCase.login(username: username, password: password)
+            errorMsg = nil
+            password = ""
             session.logInUser()
         } catch LoginError.emptyFields {
             errorMsg = "Please enter username and password"
