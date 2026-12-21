@@ -10,6 +10,13 @@ import SwiftUI
 struct MainTabView: View {
     let container: AppContainer
     let session: LoginSessionManager
+    @State private var homeViewModel: HomeViewModel
+    
+    init(container: AppContainer, session: LoginSessionManager, homeViewModel: HomeViewModel) {
+        self.container = container
+        self.session = session
+        _homeViewModel = State(initialValue: HomeViewModel(fetchUserUseCase: container.fetchUserUseCase, fetchAccountsUseCase: container.fetchAccountsUseCase))
+    }
     
     var body: some View {
         TabView {
