@@ -12,6 +12,12 @@ struct LoginView: View {
     
     var body: some View {
         VStack(spacing: 20) {
+            Image("AppLogo")
+                .resizable()
+                .scaledToFit()
+                .frame(width: 50, height: 50)
+                .accessibilityHidden(true)
+            
             Text("Retail Banking")
                 .font(.largeTitle)
                 .bold()

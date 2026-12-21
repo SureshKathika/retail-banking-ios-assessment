@@ -13,10 +13,13 @@ struct RootView: View {
     let container: AppContainer
     
     var body: some View {
-        if session.isUserLoggedIn {
-            MainTabView(container: container, session: session, homeViewModel: HomeViewModel(fetchUserUseCase: container.fetchUserUseCase, fetchAccountsUseCase: container.fetchAccountsUseCase))
-        } else {
-            LoginView(viewModel: LoginViewModel(loginUseCase: container.loginUseCase, session: session))
+        Group {
+            if session.isUserLoggedIn {
+                MainTabView(container: container, session: session, homeViewModel: HomeViewModel(fetchUserUseCase: container.fetchUserUseCase, fetchAccountsUseCase: container.fetchAccountsUseCase))
+            } else {
+                LoginView(viewModel: LoginViewModel(loginUseCase: container.loginUseCase, session: session))
+            }
         }
     }
+    
 }
