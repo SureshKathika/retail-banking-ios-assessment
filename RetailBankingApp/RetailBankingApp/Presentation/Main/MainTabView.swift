@@ -1,0 +1,37 @@
+//
+//  MainTabView.swift
+//  RetailBankingApp
+//
+//  Created by Kathika Suresh on 21/12/26.
+//
+
+import SwiftUI
+
+struct MainTabView: View {
+    let container: AppContainer
+    
+    var body: some View {
+        TabView {
+            HomeView(viewModel: HomeViewModel(
+                fetchUserUseCase: container.fetchUserUseCase,
+                fetchAccountsUseCase: container.fetchAccountsUseCase
+            )
+            )
+            .tabItem {
+                Label("Home", systemImage: "house.fill")
+            }
+            Text("Payments")
+                .tabItem {
+                    Label("Payments", systemImage: "qrcode.viewfinder")
+                }
+            Text("Cards")
+                .tabItem {
+                    Label("Cards", systemImage: "creditcard.fill")
+                }
+        }
+    }
+}
+
+#Preview {
+    MainTabView(container: AppContainer())
+}
