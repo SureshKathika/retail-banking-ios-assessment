@@ -10,6 +10,7 @@ import Observation
 
 @Observable
 final class HomeViewModel {
+    var lastUpdated: Date?
     var user: User?
     var accounts: [Account] = []
     var isLoading: Bool = false
@@ -30,11 +31,26 @@ final class HomeViewModel {
         do {
             user = try await fetchUserUseCase.fetchUser()
             accounts = fetchAccountsUseCase.fetchAccounts()
+            lastUpdated = Date()
             isLoading = false
         } catch {
             errorMsg = "Could not load your details"
             
         }
         isLoading = false
+    }
+    
+    @MainActor
+    func refresh() async {
+        do {
+            let newUser = try await fetchUserUseCase.fetchUser()
+            user = newUser
+            accounts = fetchAccountsUseCase.fetchAccounts()
+            lastUpdated = Date()
+            errorMsg = nil
+        } catch {
+            print("Not able to refresh")
+            
+        }
     }
 }

@@ -29,13 +29,19 @@ struct HomeView: View {
                         Section("Accounts") {
                             ForEach(viewModel.accounts) { account in
                                 AccountRowView(account: account)
-//                                HStack {
-//                                    Text(account.name)
-//                                    Spacer()
-//                                    Text(String(format: "%.2f", account.balance))
-//                                }
+
                             }
                         }
+                        if let lastUpdated = viewModel.lastUpdated {
+                            Section {
+                                Text("Last Updated: \(lastUpdated.formatted(date: .omitted, time: .standard))")
+                                    .font(.caption)
+                                    .foregroundStyle(.secondary)
+                            }
+                        }
+                    }
+                    .refreshable {
+                        await viewModel.refresh()
                     }
                 }
             }
